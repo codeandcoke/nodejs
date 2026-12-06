@@ -1,32 +1,36 @@
-const express = require('express');
+import express from 'express';
+import cors from 'cors';
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 const cities = {
-    'Zaragoza': {
+    '1': {
+        name: 'Zaragoza',
         altitude: 199,
         population: 673010
     },
-    'Huesca': {
+    '2': {
+        name: 'Teruel',
         altitude: 488,
         population: 53305
     },
-    'Teruel': {
+    '3': {
+        name: 'Huesca',
         altitude: 915,
-        population: 25900
+        population: 3484578,
     }
 };
 
 app.get('/cities', (req, res) => {
-    res.json(cities);
+    return res.json(cities);
 });
 
 app.get('/cities/:city', (req, res) => {
     const city = req.params.city;
-    res.json(cities[city]);
+    return res.json(cities[city]);
 });
-
 
 app.listen(8080, () => {
     console.log('Iniciando el backend en el puerto 8080');

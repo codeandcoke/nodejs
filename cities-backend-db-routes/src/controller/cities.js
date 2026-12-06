@@ -4,35 +4,45 @@ import { findAllCities, findCity, registerCity, modifyCity, removeCity} from '..
 const getCities = (async (req, res) => {
     const data = await findAllCities();
 
-    res.status(200).json(data);
+    return res.status(200).json(data);
 });
 
 // Operación que devuelve una ciudad determinada
 const getCity = (async (req, res) => {
-    const data = await findCity(req.params.city);
+    const data = await findCity(req.params.id);
 
-    res.status(200).json(data);
+    return res.status(200).json(data);
 });
 
 // Operación que registra una nueva ciudad en la base de datos
 const postCity = (async (req, res) => {
-    await registerCity(req.body.name, req.body.population, req.body.altitude);
+    const result = await registerCity(req.body.name, req.body.population, req.body.altitude);
 
-    res.status(201).json({});
+    return res.status(201).json({
+        id: result[0],
+        name: req.body.name,
+        population: req.body.population,
+        altitude: req.body.altitude
+    });
 });
 
 // Operación que modifica una ciudad en la base de datos
 const putCity = (async (req, res) => {
-    await modifyCity(req.params.city, req.body.population, req.body.altitude);
+    const result = await modifyCity(req.params.id, req.body.name, req.body.population, req.body.altitude);
 
-    res.status(204).json({});
+    return res.status(204).json({
+        id: req.params.id,
+        name: req.body.name,
+        population: req.body.population,
+        altitude: req.body.altitude
+    });
 });
 
 // Operación que elimina una ciudad de la base de datos
 const deleteCity = (async (req, res) => {
-    await removeCity(req.params.city);
+    await removeCity(req.params.id);
 
-    res.status(204).json({})
+    return res.status(204).end();
 });
 
 export {

@@ -7,8 +7,8 @@ const findAllCities = (async () => {
 });
 
 // Operación que devuelve una ciudad determinada
-const findCity = (async (cityName) => {
-    const result = await db('cities').select('*').where({name: cityName}).first();
+const findCity = (async (cityId) => {
+    const result = await db('cities').select('*').where({id: cityId}).first();
     return result;
 });
 
@@ -24,8 +24,9 @@ const registerCity = (async (cityName, cityPopulation, cityAltitude) => {
 });
 
 // Operación que modifica una ciudad en la base de datos
-const modifyCity = (async (cityName, cityPopulation, cityAltitude) => {
-    const result = await db('cities').where({ name: cityName }).update({
+const modifyCity = (async (cityId, cityName, cityPopulation, cityAltitude) => {
+    const result = await db('cities').where({ id: cityId }).update({
+        name: cityName,
         population: cityPopulation,
         altitude: cityAltitude
     });
@@ -34,9 +35,8 @@ const modifyCity = (async (cityName, cityPopulation, cityAltitude) => {
 });
 
 // Operación que elimina una ciudad de la base de datos
-const removeCity = (async (cityName) => {
-    const result = await db('cities').del().where({name: cityName});
-
+const removeCity = (async (cityId) => {
+    const result = await db('cities').del().where({id: cityId});
     return result;
 });
 
