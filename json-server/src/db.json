@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "movies": [
+    { "id": "1", "title": "Spiderman", "views": 100 },
+    { "id": "2", "title": "Superman", "views": 200 },
+    { "id": "3", "title": "X-Men", "views": 550 },
+    { "id": "4", "title": "Batman", "views": 230 }
+  ],
+  "comments": [
+    { "id": "1", "text": "Que pelicula más buena", "movieId": "1" },
+    { "id": "2", "text": "Que pelicula más mala", "movieId": "2" },
+    { "id": "3", "text": "Que pelicula más normal", "movieId": "2" },
+    { "id": "4", "text": "Que pelicula más alucinante", "movieId": "3" }
+  ]
+}
